@@ -1,7 +1,10 @@
 {
-  "name": "enderpanel-frontend",
-  "private": true,
+  "name": "@enderpanel/frontend",
   "version": "1.0.0",
+  "description": "EnderPanel frontend web UI",
+  "author": "Belma",
+  "license": "MIT",
+  "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",

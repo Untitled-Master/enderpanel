@@ -1,6 +1,9 @@
 {
-  "name": "enderpanel-backend",
+  "name": "@enderpanel/backend",
   "version": "1.0.0",
+  "description": "EnderPanel backend API server",
+  "author": "Belma",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "scripts": {
