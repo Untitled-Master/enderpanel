@@ -1,0 +1,13 @@
+{
+  "name": "enderpanel",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n api,web -c cyan,magenta \"npm run dev --prefix backend\" \"npm run dev --prefix frontend\"",
+    "build": "npm run build --prefix frontend && npm install --prefix backend",
+    "start": "npm run build && npm run start --prefix backend",
+    "setup": "node setup.js"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.0"
+  }
+}

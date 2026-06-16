@@ -1,0 +1,167 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg-primary: #FAFAFA;
+  --color-bg-secondary: #FFFFFF;
+  --color-bg-card: #FFFFFF;
+  --color-bg-hover: #F3F4F6;
+  --color-bg-sidebar: #FFFFFF;
+  --color-border: #E5E7EB;
+  --color-border-light: #D1D5DB;
+  --color-text-primary: #111827;
+  --color-text-secondary: #6B7280;
+  --color-text-muted: #9CA3AF;
+  --color-accent: #059669;
+  --color-accent-hover: #047857;
+  --color-accent-bg: rgba(5, 150, 105, 0.08);
+  --color-danger: #DC2626;
+  --color-danger-bg: rgba(220, 38, 38, 0.08);
+  --color-success: #059669;
+  --color-success-bg: rgba(5, 150, 105, 0.08);
+  --color-warning: #D97706;
+  --color-warning-bg: rgba(217, 119, 6, 0.08);
+  --color-skeleton: #E5E7EB;
+  --sidebar-width: 240px;
+}
+
+[data-theme="dark"] {
+  --color-bg-primary: #0A0A0A;
+  --color-bg-secondary: #111111;
+  --color-bg-card: #111111;
+  --color-bg-hover: #1A1A1A;
+  --color-bg-sidebar: #111111;
+  --color-border: #1A1A1A;
+  --color-border-light: #2E2E2E;
+  --color-text-primary: #EDEDED;
+  --color-text-secondary: #888888;
+  --color-text-muted: #555555;
+  --color-accent: #00FF66;
+  --color-accent-hover: #00E65C;
+  --color-accent-bg: rgba(0, 255, 102, 0.08);
+  --color-danger: #EF4444;
+  --color-danger-bg: rgba(239, 68, 68, 0.08);
+  --color-success: #00FF66;
+  --color-success-bg: rgba(0, 255, 102, 0.08);
+  --color-warning: #F59E0B;
+  --color-warning-bg: rgba(245, 158, 11, 0.08);
+  --color-skeleton: #1A1A1A;
+}
+
+@layer base {
+  html {
+    font-size: 110%;
+  }
+
+  body {
+    @apply bg-[var(--color-bg-primary)] text-[var(--color-text-primary)] font-sans antialiased transition-colors duration-200;
+  }
+
+  ::-webkit-scrollbar {
+    @apply w-1.5;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-[var(--color-border)] rounded-full hover:bg-[var(--color-border-light)];
+  }
+
+  select, input, textarea, button {
+    @apply outline-none;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-[var(--color-bg-card)] border border-[var(--color-border)] rounded-xl p-5 transition-all duration-200;
+  }
+
+  .card-hover {
+    @apply card hover:border-[var(--color-border-light)] hover:shadow-lg hover:shadow-black/5;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-[var(--color-accent)] text-black hover:brightness-110 active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply btn bg-[var(--color-bg-hover)] text-[var(--color-text-primary)] border border-[var(--color-border)] hover:bg-[var(--color-border)] active:scale-[0.98];
+  }
+
+  .btn-danger {
+    @apply btn bg-[var(--color-danger)] text-white hover:brightness-110 active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply btn text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-hover)] active:scale-[0.98];
+  }
+
+  .input {
+    @apply bg-[var(--color-bg-primary)] border border-[var(--color-border)] rounded-lg px-3.5 py-2.5 text-sm text-[var(--color-text-primary)] placeholder-[var(--color-text-muted)] transition-all duration-150;
+  }
+
+  .input:focus {
+    @apply border-[var(--color-accent)] ring-1 ring-[var(--color-accent)];
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium;
+  }
+
+  .badge-green {
+    @apply badge text-[var(--color-success)] bg-[var(--color-success-bg)];
+  }
+
+  .badge-red {
+    @apply badge text-[var(--color-danger)] bg-[var(--color-danger-bg)];
+  }
+
+  .badge-yellow {
+    @apply badge text-[var(--color-warning)] bg-[var(--color-warning-bg)];
+  }
+
+  .page-title {
+    @apply text-2xl font-bold tracking-tight;
+  }
+
+  .breadcrumb {
+    @apply flex items-center gap-2 text-sm text-[var(--color-text-secondary)] mb-5;
+  }
+
+  .breadcrumb a {
+    @apply hover:text-[var(--color-text-primary)] transition-colors;
+  }
+
+  .link {
+    @apply text-[var(--color-accent)] hover:underline transition-colors;
+  }
+
+  .skeleton {
+    @apply rounded;
+    background-color: var(--color-skeleton);
+    animation: skeleton-pulse 1.6s ease-in-out infinite;
+  }
+
+  @keyframes skeleton-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .divider {
+    @apply border-t border-[var(--color-border)] my-4;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
